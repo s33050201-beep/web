@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>數字猜謎</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="outside-container">
+    <div class="whole-container">
+      <div class="history-container">
+        <h3>猜測紀錄</h3>
+        <ul id="historyList"></ul>
+      </div>
+
+      <div class="game-container">
+        <h1>數字猜謎</h1>
+        <p class="subtitle">請猜 3 個不重複的數字（0-9）</p>
+    
+        <div class="input-group">
+          <input type="text" id="userGuess" maxlength="3" placeholder="例如：123">
+          <button id="submitBtn">送出</button>
+        </div>
+        <button id="restartBtn" class="secondary">重新開始</button>
+
+        <div id="message" class="message">遊戲開始！請輸入數字。</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
