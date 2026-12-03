@@ -70,24 +70,47 @@ document.getElementById("submitBtn").onclick = function() {
     isWin = true;
     document.querySelector(".outside-container").classList.add("win-anim");
   } else {          //wrong
-    document.getElementById("message").innerText = `最新結果：${resultText}（第 ${attempts} 次）`;
+    document.getElementById("message").innerHTML = `<span>最新結果：</span>`;
+
+    /*Visualization a and b*/
+    if(b > 0) {
+      document.getElementById("message").innerHTML += `<span class="square yellowSQ"> ${b} </span>`;
+    }
+    if(a > 0) {
+      document.getElementById("message").innerHTML += `<span class="square greenSQ"> ${a} </span>`;
+    }
+    if(a === 0 && b === 0) {
+      document.getElementById("message").innerHTML += `<span class="square"> 0 </span>`;
+    }
+
+    document.getElementById("message").innerHTML += `<span>（第 ${attempts} 次）</span>`;
     isWin = false;
   }
 
-  addHistory(input, resultText, isWin);
+  addHistory(input, a, b, isWin);
 
   //clean value
   document.getElementById("userGuess").value = "";
 };
 
 // records in list
-function addHistory(guess, result, bool) {
+function addHistory(guess, A, B, bool) {
   let ul = document.getElementById("historyList");
   let li = document.createElement("li");
 
   if(bool){li.classList.add("sp-li");}
 
-  li.innerHTML = `<span>第 ${attempts} 次:<strong> ${guess}</strong></span> <span>${result}</span>`;
+  li.innerHTML = `<span>第 ${attempts} 次:<strong> ${guess}</strong></span>`;
+  if(B > 0) {
+    li.innerHTML += `<span class="square yellowSQ"> ${B} </span>`;
+    }
+  if(A > 0) {
+    li.innerHTML += `<span class="square greenSQ"> ${A} </span>`;
+  }
+  if(A === 0 && B === 0) {
+    li.innerHTML += `<span class="square"> 0 </span>`;
+  }
+  
   ul.prepend(li); // 最新紀錄在最上面
 }
 
