@@ -1,6 +1,19 @@
+@font-face {
+  font-family: 'Cubic 11';
+  src: url('../font/Cubic_11.woff2') format('woff2'),
+       url('../font/Cubic_11.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+}
+
 * {
   box-sizing: border-box;
-  font-family: 'Segoe UI', Microsoft JhengHei, sans-serif;
+  font-family: 'Cubic 11', 'Segoe UI', Microsoft JhengHei, sans-serif;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
 }
 
 :root{
@@ -10,6 +23,7 @@
   --light-gray: #a4a4a4;
   --light-yellow: #eec679;
   --light-green: #8ae995;
+  --light-red: #ed8a8a;
 }
 
 body {
@@ -99,9 +113,29 @@ h1 {
   margin: 20px 0 12px;
 }
 
+/* mode2: 六行 Wordle 風格輸入區（靜態寫死六行） */
+.wordle-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.wordle-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+/* 當前作答行 */
+.wordle-row.current{
+  border-color: var(--light-gray);
+  cursor: pointer;
+}
+
 .tile {
-  width: 58px;
-  height: 64px;
+  width: 50px;
+  height: 50px;
   background-color: var(--secondary-color);
   border: 3px solid var(--light-gray);
   border-radius: 10px;
@@ -115,14 +149,31 @@ h1 {
   cursor: pointer;
   transition: border-color 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
 }
-.tile.filled {
+.wordle-row.current .tile.filled {
   border-color: #d4d4d4;
   animation: pop 0.1s ease-in-out;
 }
-.tile.active {
+.wordle-row.current .tile.active {
   border-color: var(--light-yellow);
   box-shadow: 0 0 0 2px rgba(238, 198, 121, 0.25);
 }
+.wordle-row.submitted .tile {
+  border-color: #777;
+  color: #eee;
+}
+.tile-group {
+  display: flex;
+  gap: 10px;
+}
+.row-result {
+  width: 64px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
 @keyframes pop {
   50% { transform: scale(1.13); }
 }
@@ -173,6 +224,9 @@ button.secondary:hover {
   font-weight: bold;
   color: var(--light-green);
   min-height: 24px;
+}
+.message.lose {
+  color: var(--light-red);
 }
 
 table {
@@ -270,6 +324,16 @@ h3{
   border: 2px solid #554;
   background-color: var(--light-yellow);
   color: #333;
+}
+
+.rule-note {
+  margin-top: 16px;
+  padding-top: 16px;
+  font-size: 0.85rem;
+  color: var(--light-gray);
+  text-align: left;
+  line-height: 1.6;
+  border-top: 1px solid var(--secondary-color);
 }
 
 ul {
