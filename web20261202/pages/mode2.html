@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>數字猜謎——挑戰模式</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div id="outsideContainer" class="outside-container">
+    <div class="whole-container">
+
+      <div class="history-container" style="width: 340px;">
+        <h3>規則說明</h3>
+        <div id="message" class="message">遊戲開始！共有 6 次機會。</div>
+        <p class="subtitle">請猜 4 個不重複的數字（0-9）</p>
+        <table>
+          <colgroup>
+            <col class="left-col">
+            <col class="right-col">
+          </colgroup>
+          <tr>
+            <th>
+              <div class="square"></div>
+            </th>
+            <td>
+              <span>數字不正確。</span>
+            </td>
+          </tr>
+          <tr>
+            <th>
+              <div class="square yellowSQ">B</div>
+            </th>
+            <td>
+              <span>數字正確，但位置不正確。</span>
+            </td>
+          </tr>
+          <tr>
+            <th>
+              <div class="square greenSQ">A</div>
+            </th>
+            <td>
+              <span>數字正確且位置正確。</span>
+            </td>
+          </tr>
+        </table>
+
+        <div class="rule-note">
+          • 答案由 <strong>4 個不重複</strong> 的 0-9 數字組成。<br>
+          • 每次送出後，右側方格會直接顯示該組數字的 A / B 數量。<br>
+          • 在 <strong>6 次</strong> 內猜中全部綠色方格即獲勝。
+        </div>
+
+        <div style="text-align: right; margin-top: 16px;">
+          <button class="secondary home-button" onclick="location.href='../index.html'" title="返回首頁">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="game-container">
+        <div>
+          <h1>數字猜謎</h1>
+
+          <div class="wordle-grid" id="wordleGrid">
+            <!-- 第 1 行 -->
+            <div class="wordle-row current" data-row="0">
+              <div class="tile-group">
+                <div class="tile active" data-col="0"></div>
+                <div class="tile" data-col="1"></div>
+                <div class="tile" data-col="2"></div>
+                <div class="tile" data-col="3"></div>
+              </div>
+              <div class="row-result"></div>
+            </div>
+            <!-- 第 2 行 -->
+            <div class="wordle-row current" data-row="1">
+              <div class="tile-group">
+                <div class="tile" data-col="0"></div>
+                <div class="tile" data-col="1"></div>
+                <div class="tile" data-col="2"></div>
+                <div class="tile" data-col="3"></div>
+              </div>
+              <div class="row-result"></div>
+            </div>
+            <!-- 第 3 行 -->
+            <div class="wordle-row current" data-row="2">
+              <div class="tile-group">
+                <div class="tile" data-col="0"></div>
+                <div class="tile" data-col="1"></div>
+                <div class="tile" data-col="2"></div>
+                <div class="tile" data-col="3"></div>
+              </div>
+              <div class="row-result"></div>
+            </div>
+            <!-- 第 4 行 -->
+            <div class="wordle-row current" data-row="3">
+              <div class="tile-group">
+                <div class="tile" data-col="0"></div>
+                <div class="tile" data-col="1"></div>
+                <div class="tile" data-col="2"></div>
+                <div class="tile" data-col="3"></div>
+              </div>
+              <div class="row-result"></div>
+            </div>
+            <!-- 第 5 行 -->
+            <div class="wordle-row current" data-row="4">
+              <div class="tile-group">
+                <div class="tile" data-col="0"></div>
+                <div class="tile" data-col="1"></div>
+                <div class="tile" data-col="2"></div>
+                <div class="tile" data-col="3"></div>
+              </div>
+              <div class="row-result"></div>
+            </div>
+            <!-- 第 6 行 -->
+            <div class="wordle-row current" data-row="5">
+              <div class="tile-group">
+                <div class="tile" data-col="0"></div>
+                <div class="tile" data-col="1"></div>
+                <div class="tile" data-col="2"></div>
+                <div class="tile" data-col="3"></div>
+              </div>
+              <div class="row-result"></div>
+            </div>
+          </div>
+
+          <div class="hint-text">鍵盤輸入 0-9，Backspace 刪除，Enter 送出</div>
+        </div>
+
+        <div>
+          <div class="action-group">
+            <button id="submitBtn">送出</button>
+          </div>
+          <button id="restartBtn" class="secondary">重新開始</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../js/mode2script.js"></script>
+</body>
+</html>
