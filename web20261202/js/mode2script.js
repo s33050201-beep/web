@@ -28,7 +28,7 @@ function initGame() {
 
   // 重設所有靜態六行方格
   rows.forEach((row, rIdx) => {
-    row.classList.remove("submitted");
+    row.classList.remove("submitted", "ans-box");
     row.classList.toggle("current", rIdx === 0);
 
     const resultBox = row.querySelector(".row-result");
@@ -166,6 +166,13 @@ submitBtn.onclick = function () {
 
   if (a === 4) {
     isGameOver = true;
+    const winTiles = currentRowEl.querySelectorAll(".tile");
+    winTiles.forEach((tile, idx) => {
+      setTimeout(() => {
+        tile.classList.add("win-bounce");
+      }, idx * 110);
+    });
+
     messageEl.innerText = `恭喜答對！你在第 ${usedAttempts} 次成功破關！`;
     outsideContainer.classList.add("win-anim");
     submitBtn.disabled = true;
